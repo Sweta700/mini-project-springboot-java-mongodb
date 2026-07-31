@@ -4,31 +4,37 @@ import java.util.List;
 import java.util.Optional;
 
 import org.bson.types.ObjectId;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.example.journalapp.entity.JournalEntry;
 import com.example.journalapp.repository.JournalEntryRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Component
+@RequiredArgsConstructor
 public class JournalEntryService {
 
-    @Autowired
-    private JournalEntryRepository journalEntryRepository;
+    private final JournalEntryRepository journalEntryRepository;
 
-    public void saveEntry(JournalEntry journalEntry) {
-        journalEntryRepository.save(journalEntry);
+    public JournalEntry saveEntry(JournalEntry journalEntry) {
+        return journalEntryRepository.save(journalEntry);
+    }
+
+    public Optional<JournalEntry> getEntryById(ObjectId id) {
+        return journalEntryRepository.findById(id);
     }
 
     public List<JournalEntry> getAll() {
         return journalEntryRepository.findAll();
+
     }
 
-    public Optional<JournalEntry> findById(ObjectId id) {
-        return journalEntryRepository.findById(id);
-    }
-
-    public void deleteEntryById(ObjectId id) {
-        journalEntryRepository.deleteById(id);
+    public boolean deleteEntryById(ObjectId myId) {
+        if (journalEntryRepository.existsById(myId)) {
+            journalEntryRepository.deleteById(myId);
+            return true;
+        }
+        return false;
     }
 }
