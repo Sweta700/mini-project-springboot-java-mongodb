@@ -31,7 +31,7 @@ public class JournalEntryController {
     @GetMapping
     public ResponseEntity<List<JournalEntry>> getAllEntry() {
         List<JournalEntry> all = journalEntryService.getAll();
-        if (all!=null && !all.isEmpty()) {
+        if (all != null && !all.isEmpty()) {
             return ResponseEntity.ok(all);
         }
         return ResponseEntity.notFound().build();
@@ -44,12 +44,12 @@ public class JournalEntryController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saveEntry);
     }
 
-     @GetMapping("/id/{id}")
+    @GetMapping("/id/{id}")
     public ResponseEntity<JournalEntry> getEntryById(@RequestParam ObjectId id) {
         Optional<JournalEntry> journalEntry = journalEntryService.getEntryById(id);
 
         if (journalEntry.isPresent()) {
-            return ResponseEntity.status(HttpStatus.FOUND).build();
+            return ResponseEntity.ok(journalEntry.get());
         }
         return ResponseEntity.notFound().build();
     }
@@ -64,7 +64,8 @@ public class JournalEntryController {
     }
 
     @PutMapping
-    public ResponseEntity<JournalEntry> UpdateEntryById(@RequestParam ObjectId myId, @Validated @RequestBody JournalEntry newEntry) {
+    public ResponseEntity<JournalEntry> UpdateEntryById(@RequestParam ObjectId myId,
+            @Validated @RequestBody JournalEntry newEntry) {
 
         JournalEntry old = journalEntryService.getEntryById(myId).orElse(null);
 
