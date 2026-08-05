@@ -9,8 +9,7 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import com.mongodb.lang.NonNull;
-
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,10 +22,10 @@ public class User {
 
     @Id
     private ObjectId id;
-    @NonNull
+    @NotBlank
     @Indexed(unique = true)
     private String userName;
-    @NonNull
+    @NotBlank(message = "Password can not be empty")
     private String password;
 
     @DBRef

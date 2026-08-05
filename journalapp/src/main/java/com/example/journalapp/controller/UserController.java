@@ -7,6 +7,7 @@ import org.bson.types.ObjectId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,6 +52,15 @@ public class UserController {
     public ResponseEntity<User> createEntry(@Validated @RequestBody User user) {
         User saveEntry = userService.saveEntry(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(saveEntry);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deleteUserById(ObjectId myId) {
+        boolean isDeleted = userService.deleteEntryById(myId);
+        if (isDeleted) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @PutMapping("/{id}")
