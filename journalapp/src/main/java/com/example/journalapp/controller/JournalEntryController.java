@@ -44,7 +44,7 @@ public class JournalEntryController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saveEntry);
     }
 
-    @GetMapping("/id/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<JournalEntry> getEntryById(@RequestParam ObjectId id) {
         Optional<JournalEntry> journalEntry = journalEntryService.getEntryById(id);
 
